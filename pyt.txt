@@ -1,0 +1,703 @@
+1. Arithmetic Operators
+Dependencies: None (Python standard library)
+a=int(input("Enter First Number : "))
+b=int(input("Enter Second Number : "))
+print("Addition =",a+b)
+print("Subtraction =",a-b)
+print("Multiplication =",a*b)
+print("Division =",a/b)
+print("Floor Division =",a//b)
+print("Modulus =",a%b)
+print("Power =",a**b)
+
+
+
+
+
+
+
+2. Even or Odd
+Dependencies: None (Python standard library)
+num=int(input())
+if num%2==0:
+    print("Even")
+else:
+    print("Odd")
+
+
+
+
+
+
+
+3. Largest Among Three Numbers
+Dependencies: None (Python standard library)
+a=int(input())
+b=int(input())
+c=int(input())
+if a>b and a>c:
+    print("Largest =",a)
+elif b>c:
+    print("Largest =",b)
+else:
+    print("Largest =",c)
+
+
+
+
+
+
+
+4. Grade Calculation
+Dependencies: None (Python standard library)
+marks=int(input())
+if marks>=90:
+    print("Grade A")
+elif marks>=75:
+    print("Grade B")
+elif marks>=60:
+    print("Grade C")
+elif marks>=40:
+    print("Pass")
+else:
+    print("Fail")
+
+
+
+
+
+
+
+5. Simple Calculator
+Dependencies: None (Python standard library)
+a=float(input("Enter First Number : "))
+b=float(input("Enter Second Number : "))
+print("1.Add")
+print("2.Subtract")
+print("3.Multiply")
+print("4.Divide")
+choice=int(input())
+if choice==1:
+    print(a+b)
+elif choice==2:
+    print(a-b)
+elif choice==3:
+    print(a*b)
+elif choice==4:
+    print(a/b)
+else:
+    print("Invalid Choice")
+
+
+
+
+
+
+
+6. Integer Array Insertion, Deletion and Traversal
+Dependencies: None (array is a Python standard-library module)
+from array import *
+arr=array('i',[10,20,30,40])
+arr.append(50)
+arr.remove(20)
+for i in arr:
+    print(i)
+
+
+
+
+
+
+
+7. Factorial Using Function
+Dependencies: None (Python standard library)
+def factorial(n):
+    fact=1
+    for i in range(1,n+1):
+        fact*=i
+    return fact
+num=int(input("Enter Number : "))
+print("Factorial =",factorial(num))
+
+
+
+
+
+
+
+8. Simple Interest Using Function
+Dependencies: None (Python standard library)
+def simple_interest(p,r,t):
+    return (p*r*t)/100
+p=float(input())
+r=float(input())
+t=float(input())
+print(simple_interest(p,r,t))
+
+
+
+
+
+
+
+9. Math Module Operations
+Dependencies: None (math is a Python standard-library module)
+import math
+print(math.sqrt(64))
+print(math.factorial(6))
+print(math.pow(2,5))
+print(math.pi)
+
+
+
+
+
+
+
+10. Generate Five Random Numbers
+Dependencies: None (random is a Python standard-library module)
+import random
+for i in range(5):
+    print(random.randint(1,100))
+
+
+
+
+
+
+
+11. Maximum, Minimum and Average
+Dependencies: None (Python standard library)
+marks=[78,85,92,66,90]
+print("Maximum =",max(marks))
+print("Minimum =",min(marks))
+print("Average =",sum(marks)/len(marks))
+
+
+
+
+
+
+
+12. User-Defined Module for Area of Circle
+Dependencies: None (math is a Python standard-library module)
+# Save as area.py
+import math
+def area(radius):
+    return math.pi*radius*radius
+
+# Main program
+import area
+r=float(input())
+print(area.area(r))
+
+
+
+
+
+
+
+13. Fibonacci Using Recursion
+Dependencies: None (Python standard library)
+def fibonacci(n):
+    if n<=1:
+        return n
+    return fibonacci(n-1)+fibonacci(n-2)
+terms=int(input())
+for i in range(terms):
+    print(fibonacci(i),end=" ")
+
+
+
+
+
+
+
+14. Student List Management
+Dependencies: None (Python standard library)
+students=["Amit","Priya","Rahul"]
+students.append(input("Enter new student : "))
+students.remove(input("Enter student to remove : "))
+students.sort()
+print(students)
+
+
+
+
+
+
+
+15. Employee Information Using Tuple
+Dependencies: None (Python standard library)
+employee=(101,"Rahul","Development")
+print("Employee ID :",employee[0])
+print("Name :",employee[1])
+print("Department :",employee[2])
+try:
+    employee[1]="Amit"
+except TypeError:
+    print("Tuple elements cannot be modified")
+
+
+
+
+
+
+
+16. Library Book Management Using Dictionary
+Dependencies: None (Python standard library)
+books={101:"Python Basics",102:"Data Science",103:"Machine Learning"}
+books[104]=input("Enter new book name : ")
+book_id=int(input("Enter book ID to update : "))
+books[book_id]=input("Enter updated book name : ")
+book_id=int(input("Enter book ID to delete : "))
+del books[book_id]
+print(books)
+
+
+
+
+
+
+
+17. Coding and Robotics Club Set Operations
+Dependencies: None (Python standard library)
+coding={"Amit","Priya","Rahul","Neha"}
+robotics={"Rahul","Neha","Karan","Vivek"}
+print("Students in both clubs :",coding&robotics)
+
+
+
+
+
+
+
+18. Product Inventory Using Collections
+Dependencies: None (Python standard library)
+products=["Laptop","Mouse","Keyboard"]
+product_info=(101,"Laptop",55000)
+stock={"Laptop":10,"Mouse":25,"Keyboard":15}
+categories={"Electronics","Accessories"}
+print("Products :",products)
+print("Product Info :",product_info)
+print("Stock :",stock)
+print("Categories :",categories)
+products.append("Monitor")
+stock["Monitor"]=8
+print("Updated Products :",products)
+print("Updated Stock :",stock)
+
+
+
+
+
+
+
+19. Create SQLite Student Database
+Dependencies: None (sqlite3 is built into Python)
+import sqlite3
+conn=sqlite3.connect("CollegeDB.db")
+cursor=conn.cursor()
+cursor.execute("CREATE TABLE IF NOT EXISTS Student(RollNo INTEGER PRIMARY KEY,Name TEXT,Branch TEXT,Marks REAL)")
+conn.commit()
+print("Database and Student table created successfully")
+conn.close()
+
+
+
+
+
+
+
+20. Insert Five Student Records
+Dependencies: None (sqlite3 is built into Python)
+import sqlite3
+conn=sqlite3.connect("CollegeDB.db")
+cursor=conn.cursor()
+students=[
+    (101,"Amit","AIDS",85),
+    (102,"Priya","AIDS",90),
+    (103,"Rahul","AIDS",78),
+    (104,"Neha","AIDS",92),
+    (105,"Karan","AIDS",88)
+]
+cursor.executemany("INSERT OR REPLACE INTO Student VALUES(?,?,?,?)",students)
+conn.commit()
+cursor.execute("SELECT * FROM Student")
+for row in cursor.fetchall():
+    print(row)
+conn.close()
+
+
+
+
+
+
+
+21. Retrieve and Search Student Records
+Dependencies: None (sqlite3 is built into Python)
+import sqlite3
+conn=sqlite3.connect("CollegeDB.db")
+cursor=conn.cursor()
+cursor.execute("SELECT * FROM Student")
+for row in cursor.fetchall():
+    print(row)
+roll=int(input("Enter Roll Number to search : "))
+cursor.execute("SELECT * FROM Student WHERE RollNo=?",(roll,))
+print(cursor.fetchone())
+conn.close()
+
+
+
+
+
+
+
+22. Update Student Information
+Dependencies: None (sqlite3 is built into Python)
+import sqlite3
+conn=sqlite3.connect("CollegeDB.db")
+cursor=conn.cursor()
+roll=int(input("Enter Roll Number : "))
+marks=float(input("Enter new marks : "))
+branch=input("Enter new branch : ")
+cursor.execute("UPDATE Student SET Marks=?,Branch=? WHERE RollNo=?",(marks,branch,roll))
+conn.commit()
+cursor.execute("SELECT * FROM Student WHERE RollNo=?",(roll,))
+print(cursor.fetchone())
+conn.close()
+
+
+
+
+
+
+
+23. Delete Student Record
+Dependencies: None (sqlite3 is built into Python)
+import sqlite3
+conn=sqlite3.connect("CollegeDB.db")
+cursor=conn.cursor()
+roll=int(input("Enter Roll Number to delete : "))
+cursor.execute("DELETE FROM Student WHERE RollNo=?",(roll,))
+conn.commit()
+cursor.execute("SELECT * FROM Student")
+for row in cursor.fetchall():
+    print(row)
+cursor.execute("SELECT COUNT(*) FROM Student")
+print("Total Students =",cursor.fetchone()[0])
+conn.close()
+
+
+
+
+
+
+
+24. NumPy Multidimensional Patient Array
+Dependencies: pip install numpy
+import numpy as np
+patients=np.array([
+    [120,135,140,150],
+    [100,110,115,125],
+    [90,95,105,115]
+])
+print("Array:")
+print(patients)
+print("Shape:",patients.shape)
+print("Size:",patients.size)
+print("Dimensions:",patients.ndim)
+print("Neurology:",patients[1])
+print("Reshaped Array:")
+print(patients.reshape(2,6))
+
+
+
+
+
+
+
+25. Pandas Department-wise Student Analysis
+Dependencies: pip install pandas
+import pandas as pd
+data={
+    "Department":["AIDS","AIDS","CSE","CSE","ECE","ECE"],
+    "Student":["Amit","Priya","Rahul","Neha","Karan","Vivek"],
+    "Subject":["Python","AI","Python","AI","Python","AI"],
+    "Marks":[85,92,78,88,90,82]
+}
+df=pd.DataFrame(data)
+grouped=df.groupby("Department")
+print(grouped["Marks"].mean())
+print(grouped["Marks"].max())
+print(grouped["Student"].count())
+
+
+
+
+
+
+
+26. Django User Registration
+Dependencies: pip install django
+from django.contrib.auth.models import User
+User.objects.create_user(
+    username="rahul",
+    email="rahul@gmail.com",
+    password="12345"
+)
+
+
+
+
+
+
+
+27. Django Login Authentication
+Dependencies: pip install django
+from django.contrib.auth import authenticate,login
+user=authenticate(username=username,password=password)
+if user:
+    login(request,user)
+
+
+
+
+
+
+
+28. Django Logout
+Dependencies: pip install django
+from django.contrib.auth import logout
+logout(request)
+
+
+
+
+
+
+
+29. Tkinter Marksheet Application
+Dependencies: None (tkinter is included with standard Python on typical desktop installations)
+from tkinter import *
+from tkinter import messagebox
+
+root=Tk()
+root.title("Student Marksheet")
+
+entries=[]
+labels=["Roll Number","Name","Python","AI","DS","Maths","CN"]
+
+for i,label in enumerate(labels):
+    Label(root,text=label).grid(row=i,column=0)
+    entry=Entry(root)
+    entry.grid(row=i,column=1)
+    entries.append(entry)
+
+def calculate():
+    try:
+        roll=entries[0].get()
+        name=entries[1].get()
+        marks=[int(entries[i].get()) for i in range(2,7)]
+        total=sum(marks)
+        percentage=total/5
+        if percentage>=90:
+            grade="A"
+        elif percentage>=75:
+            grade="B"
+        elif percentage>=60:
+            grade="C"
+        elif percentage>=40:
+            grade="Pass"
+        else:
+            grade="Fail"
+        result=f"Roll Number: {roll}\nName: {name}\nTotal: {total}\nPercentage: {percentage:.2f}\nGrade: {grade}"
+        messagebox.showinfo("Marksheet",result)
+    except ValueError:
+        messagebox.showerror("Error","Enter valid marks")
+
+def clear():
+    for entry in entries:
+        entry.delete(0,END)
+
+Button(root,text="Calculate",command=calculate).grid(row=7,column=0)
+Button(root,text="Clear",command=clear).grid(row=7,column=1)
+Button(root,text="Exit",command=root.destroy).grid(row=8,column=0,columnspan=2)
+
+root.mainloop()
+
+
+
+
+
+
+
+30. Linked List Implementation
+Dependencies: None (Python standard library)
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.next=None
+
+class LinkedList:
+    def __init__(self):
+        self.head=None
+
+    def insert(self,data):
+        new_node=Node(data)
+        if self.head is None:
+            self.head=new_node
+            return
+        current=self.head
+        while current.next:
+            current=current.next
+        current.next=new_node
+
+    def delete(self,data):
+        current=self.head
+        previous=None
+        while current and current.data!=data:
+            previous=current
+            current=current.next
+        if current is None:
+            return
+        if previous is None:
+            self.head=current.next
+        else:
+            previous.next=current.next
+
+    def display(self):
+        current=self.head
+        while current:
+            print(current.data,end=" ")
+            current=current.next
+
+linked_list=LinkedList()
+linked_list.insert(10)
+linked_list.insert(20)
+linked_list.insert(30)
+linked_list.delete(20)
+linked_list.display()
+
+
+
+
+
+
+
+31. Stack Implementation
+Dependencies: None (Python standard library)
+stack=[]
+stack.append(10)
+stack.append(20)
+stack.append(30)
+print("Stack:",stack)
+print("Popped:",stack.pop())
+print("Top:",stack[-1] if stack else "Empty")
+print("Stack:",stack)
+
+
+
+
+
+
+
+32. Queue Implementation
+Dependencies: None (collections is a Python standard-library module)
+from collections import deque
+queue=deque()
+queue.append(10)
+queue.append(20)
+queue.append(30)
+print("Queue:",queue)
+print("Dequeued:",queue.popleft())
+print("Front:",queue[0] if queue else "Empty")
+print("Queue:",queue)
+
+
+
+
+
+
+
+33. Deque Implementation
+Dependencies: None (collections is a Python standard-library module)
+from collections import deque
+dq=deque()
+dq.append(10)
+dq.append(20)
+dq.appendleft(5)
+print("Deque:",dq)
+print("Removed from front:",dq.popleft())
+print("Removed from rear:",dq.pop())
+print("Deque:",dq)
+
+
+
+
+
+
+
+34. Tkinter Label, Text Box, Button and Radio Button
+Dependencies: None (tkinter is included with standard Python on typical desktop installations)
+import tkinter as tk
+
+root=tk.Tk()
+root.title("GUI Widgets")
+
+label=tk.Label(root,text="Welcome to Python GUI Development!")
+label.pack(pady=10)
+
+entry_box=tk.Entry(root,width=25)
+entry_box.pack(pady=10)
+
+btn=tk.Button(root,text="Click Here",command=lambda:print("Button Clicked!"))
+btn.pack(pady=10)
+
+var=tk.StringVar(value="Male")
+tk.Radiobutton(root,text="Male",variable=var,value="Male").pack()
+tk.Radiobutton(root,text="Female",variable=var,value="Female").pack()
+
+root.mainloop()
+
+
+
+
+
+
+
+35. Tkinter Club Feedback Form
+Dependencies: None (tkinter is included with standard Python on typical desktop installations)
+import tkinter as tk
+from tkinter import messagebox
+
+root=tk.Tk()
+root.title("Campus Feedback Registration Terminal")
+root.geometry("400x400")
+
+tk.Label(root,text="Student Full Name:").pack(pady=5)
+name_entry=tk.Entry(root,width=30)
+name_entry.pack(pady=5)
+
+tk.Label(root,text="Select Academic Year:").pack(pady=5)
+year=tk.StringVar(value="1st Year")
+
+for value in ["1st Year","2nd Year","3rd Year","4th Year"]:
+    tk.Radiobutton(root,text=value,variable=year,value=value).pack()
+
+email_var=tk.BooleanVar()
+tk.Checkbutton(root,text="Send an automated email confirmation receipt",variable=email_var).pack(pady=10)
+
+def submit():
+    name=name_entry.get()
+    if not name:
+        messagebox.showerror("Error","Enter student name")
+        return
+    receipt="Yes" if email_var.get() else "No"
+    messagebox.showinfo(
+        "Submission Status",
+        f"Feedback Submitted\n\nStudent Name: {name}\nAcademic Year: {year.get()}\nEmail Receipt Requested: {receipt}"
+    )
+
+tk.Button(root,text="Submit Registration",command=submit).pack(pady=15)
+root.mainloop()
