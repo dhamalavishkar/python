@@ -1,0 +1,720 @@
+1. Arithmetic Operators on Two Integers
+Dependencies: None
+
+a=int(input("First integer: "))
+b=int(input("Second integer: "))
+
+print("Addition:",a+b)
+print("Subtraction:",a-b)
+print("Multiplication:",a*b)
+if b==0:
+    print("Division, floor division and modulus are undefined.")
+else:
+    print("Division:",a/b)
+    print("Floor division:",a//b)
+    print("Modulus:",a%b)
+
+if a==0 and b<0:
+    print("Zero cannot have a negative exponent.")
+else:
+    print("Power:",a**b)
+
+
+
+
+
+
+
+
+2. Check Whether an Integer is Even or Odd
+Dependencies: None
+
+number=int(input("Integer: "))
+if number%2==0:
+    print("Even")
+else:
+    print("Odd")
+
+
+
+
+
+
+
+
+3. Find the Largest of Three Numbers
+Dependencies: None
+
+a,b,c=map(int,input("Three integers: ").split())
+if a>=b and a>=c:
+    print("Largest:",a)
+elif b>=c:
+    print("Largest:",b)
+else:
+    print("Largest:",c)
+
+
+
+
+
+
+
+
+4. Display Grade from Marks
+Dependencies: None
+
+marks=int(input("Marks: "))
+if marks<0 or marks>100:
+    print("Enter marks from 0 to 100.")
+elif marks>=90:
+    print("Grade A")
+elif marks>=75:
+    print("Grade B")
+elif marks>=60:
+    print("Grade C")
+elif marks>=40:
+    print("Pass")
+else:
+    print("Fail")
+
+
+
+
+
+
+
+
+5. Menu-Driven Calculator
+Dependencies: None
+
+a=float(input("First number: "))
+b=float(input("Second number: "))
+choice=input("1 Add | 2 Subtract | 3 Multiply | 4 Divide: ")
+
+if choice=="1":
+    print(a+b)
+elif choice=="2":
+    print(a-b)
+elif choice=="3":
+    print(a*b)
+elif choice=="4":
+    if b==0:
+        print("Cannot divide by zero.")
+    else:
+        print(a/b)
+else:
+    print("Invalid choice")
+
+
+
+
+
+
+
+
+6. Weekly Rainfall Analysis
+Dependencies: None (uses the built-in math module)
+
+import math
+
+def report(rain):
+    mean=sum(rain)/len(rain)
+    variance=sum((x-mean)**2 for x in rain)/len(rain)
+    print("Average:",round(mean,2),"mm")
+    print("Highest:",max(rain),"mm")
+    print("Lowest:",min(rain),"mm")
+    print("Standard deviation:",round(math.sqrt(variance),2))
+    if mean<10:
+        print("Low rainfall")
+    elif mean<30:
+        print("Moderate rainfall")
+    else:
+        print("Heavy rainfall")
+
+rain=[]
+for day in range(1,8):
+    value=float(input(f"Day {day} rainfall (mm): "))
+    while value<0:
+        value=float(input("Enter a non-negative value: "))
+    rain.append(value)
+report(rain)
+
+
+
+
+
+
+
+
+7. Manage Student Records Using Python Collections
+Dependencies: None
+
+names=["Riya","Aman"]
+record=(101,"Riya","AI & DS")
+marks={"Python":82,"Maths":76}
+clubs={"Coding","Music"}
+
+names.append("Neha")
+marks["Python"]=91
+clubs.add("Robotics")
+print("Students:",sorted(names))
+roll,name,branch=record
+print("Student:",roll,name,branch)
+for subject,score in marks.items():
+    print(subject,score)
+print("Clubs:",sorted(clubs))
+
+
+
+
+
+
+
+
+8. Add and Remove a Student from a List
+Dependencies: None
+
+students=["Riya","Aman"]
+students.append(input("Name to add: "))
+name=input("Name to remove: ")
+if name in students:
+    students.remove(name)
+else:
+    print("Student not found")
+print("Students:",sorted(students))
+
+
+
+
+
+
+
+
+9. Store and Verify Employee Details in a Tuple
+Dependencies: None
+
+employee=(201,"Neha","Testing")
+emp_id,name,department=employee
+print(emp_id,name,department)
+try:
+    employee[2]="Development"
+except TypeError:
+    print("Tuple items cannot be changed.")
+
+
+
+
+
+
+
+
+10. Manage Book Records Using a Dictionary
+Dependencies: None
+
+books={101:"Python Basics",102:"Data Science"}
+books[103]="Algorithms"
+books[101]="Learning Python"
+del books[102]
+for book_id,title in books.items():
+    print(book_id,title)
+
+
+
+
+
+
+
+
+11. Perform Set Operations on Student Clubs
+Dependencies: None
+
+coding={"Aman","Riya","Neha"}
+robotics={"Riya","Neha","Dev"}
+print("Both:",sorted(coding&robotics))
+print("Either or both:",sorted(coding|robotics))
+print("Only Coding:",sorted(coding-robotics))
+print("Only Robotics:",sorted(robotics-coding))
+print("Exactly one:",sorted(coding^robotics))
+
+
+
+
+
+
+
+
+12. Manage Product Inventory
+Dependencies: None
+
+products=[(1,"Pen","Stationery"),(2,"Soap","Care")]
+stock={1:30,2:12}
+products.append((3,"Notebook","Stationery"))
+stock[3]=15
+stock[1]-=2
+categories=set()
+for product_id,name,category in products:
+    categories.add(category)
+    print(product_id,name,category,stock[product_id])
+print("Categories:",sorted(categories))
+
+
+
+
+
+
+
+
+13. SQLite Student Records
+Dependencies: None (uses the built-in sqlite3 module)
+
+import sqlite3
+
+db=sqlite3.connect("CollegeDB.db")
+db.execute("""CREATE TABLE IF NOT EXISTS Student (
+    RollNo INTEGER PRIMARY KEY,Name TEXT,
+    Branch TEXT,Marks REAL)""")
+print("Student table ready")
+
+students=[(101,"Riya","AI",82),(102,"Aman","CS",76),
+          (103,"Dev","IT",90),(104,"Neha","AI",88),
+          (105,"Isha","CS",79)]
+with db:
+    db.executemany("INSERT OR IGNORE INTO Student VALUES (?, ?, ?, ?)",students)
+
+def display():
+    for row in db.execute("SELECT * FROM Student ORDER BY RollNo"):
+        print(row)
+
+def find(roll):
+    return db.execute("SELECT * FROM Student WHERE RollNo = ?",(roll,)).fetchone()
+
+display()
+roll=int(input("Roll number to search: "))
+print(find(roll) or "Student not found")
+
+roll=int(input("Roll number to update: "))
+if find(roll):
+    marks=float(input("New marks: "))
+    branch=input("New branch: ")
+    with db:
+        db.execute("UPDATE Student SET Marks=?, Branch=? WHERE RollNo=?",(marks,branch,roll))
+    print("Updated:",find(roll))
+else:
+    print("Student not found")
+
+roll=int(input("Roll number to delete: "))
+with db:
+    deleted=db.execute("DELETE FROM Student WHERE RollNo=?",(roll,))
+print("Deleted" if deleted.rowcount else "Student not found")
+display()
+print("Remaining:",db.execute("SELECT COUNT(*) FROM Student").fetchone()[0])
+db.close()
+
+
+
+
+
+
+
+
+14. NumPy Sales Arrays
+Dependencies: numpy — install with: python -m pip install numpy
+
+import numpy as np
+
+categories=["Electronics","Groceries","Clothing","Furniture","Stationery"]
+sales=np.array([[80,60,30,40,15],
+                [70,65,32,45,18],
+                [90,58,38,50,20],
+                [85,62,35,48,17]])
+
+print("Column order:",categories)
+for number,row in enumerate(sales,start=1):
+    print("Branch",number,row)
+
+print("Number of dimensions:",sales.ndim)
+print("Rows and columns:",sales.shape)
+print("Total values:",sales.size)
+print("Branch 2:",sales[1])
+print("Groceries across all branches:",sales[:,1])
+print("Monthly report (2 rows of 10 values):")
+print(sales.reshape(2,10))
+
+
+
+
+
+
+
+
+15. Pandas Revenue Analysis
+Dependencies: pandas — install with: python -m pip install pandas
+
+import pandas as pd
+
+data=[
+    ("Riya","Development",60000),
+    ("Dev","Development",75000),
+    ("Neha","Testing",45000),
+    ("Aman","Testing",52000),
+    ("Isha","Data Analytics",68000),
+    ("Ravi","Data Analytics",71000)
+]
+
+df=pd.DataFrame(data,columns=["Employee","Department","Revenue"])
+group=df.groupby("Department")["Revenue"]
+
+print("Monthly revenue by department (rupees)")
+print(group.agg(["sum","mean","max","min"]))
+highest=df["Revenue"].max()
+print("Top performer(s):")
+print(df.loc[df["Revenue"]==highest].to_string(index=False))
+
+
+
+
+
+
+
+
+16. Django Placement Portal - Project Setup
+Dependencies: django — install with: python -m pip install django
+
+python -m pip install django
+python -m django startproject PlacementPortal
+cd PlacementPortal
+python manage.py startapp accounts
+
+
+
+
+
+
+
+
+17. Django Placement Portal - Authentication Settings
+Dependencies: django — install with: python -m pip install django
+
+# PlacementPortal/settings.py
+INSTALLED_APPS+=["accounts"]
+LOGIN_URL="login"
+LOGIN_REDIRECT_URL="dashboard"
+LOGOUT_REDIRECT_URL="login"
+
+
+
+
+
+
+
+
+18. Django Placement Portal - Registration and Dashboard Views
+Dependencies: django — install with: python -m pip install django
+
+# accounts/views.py
+from django import forms
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import redirect,render
+
+class RegistrationForm(UserCreationForm):
+    email=forms.EmailField()
+
+    class Meta(UserCreationForm.Meta):
+        fields=("username","email")
+
+def register(request):
+    if request.method=="POST":
+        form=RegistrationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("login")
+    else:
+        form=RegistrationForm()
+    return render(request,"form.html",{"form":form})
+
+@login_required
+def dashboard(request):
+    return render(request,"dashboard.html")
+
+
+
+
+
+
+
+
+19. Django Placement Portal - URL Configuration
+Dependencies: django — install with: python -m pip install django
+
+# PlacementPortal/urls.py
+from django.contrib.auth.views import LoginView,LogoutView
+from django.urls import path
+from accounts import views
+
+urlpatterns=[
+    path("",views.dashboard,name="dashboard"),
+    path("register/",views.register,name="register"),
+    path("login/",LoginView.as_view(template_name="form.html"),name="login"),
+    path("logout/",LogoutView.as_view(),name="logout")
+]
+
+
+
+
+
+
+
+
+20. Django Placement Portal - Registration and Login Template
+Dependencies: django — install with: python -m pip install django
+
+{% if request.resolver_match.url_name == "register" %}
+  <h1>Student registration</h1>
+{% else %}
+  <h1>Student login</h1>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Continue</button>
+</form>
+<a href="{% url 'register' %}">Register</a>
+<a href="{% url 'login' %}">Log in</a>
+
+
+
+
+
+
+
+
+21. Django Placement Portal - Student Dashboard Template
+Dependencies: django — install with: python -m pip install django
+
+<h1>Student dashboard</h1>
+<p>Welcome, {{ user.username }}!</p>
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit">Log out</button>
+</form>
+
+
+
+
+
+
+
+
+22. Django Placement Portal - Database Migration and Server
+Dependencies: django — install with: python -m pip install django
+
+python manage.py migrate
+python manage.py runserver
+
+
+
+
+
+
+
+
+23. Tkinter Student Marksheet
+Dependencies: None (uses the built-in tkinter module)
+
+import tkinter as tk
+from tkinter import messagebox
+
+root=tk.Tk()
+root.title("Student marksheet")
+subjects=["Python","Java","AI","ML","DBMS"]
+entries={}
+for row,label in enumerate(["Roll number","Name"]+subjects):
+    tk.Label(root,text=label).grid(row=row,column=0,sticky="w")
+    entries[label]=tk.Entry(root)
+    entries[label].grid(row=row,column=1)
+
+result=tk.StringVar()
+
+def calculate():
+    roll=entries["Roll number"].get().strip()
+    name=entries["Name"].get().strip()
+    try:
+        marks=[int(entries[s].get()) for s in subjects]
+        if not roll or not name or any(m<0 or m>100 for m in marks):
+            raise ValueError
+    except ValueError:
+        result.set("")
+        messagebox.showerror("Input","Enter both details and marks 0-100.")
+        return
+    total=sum(marks)
+    percent=total/5
+    grade="Fail"
+    for cutoff,letter in [(90,"A+"),(80,"A"),(70,"B"),(60,"C"),(50,"D")]:
+        if percent>=cutoff:
+            grade=letter
+            break
+    status="Fail" if grade=="Fail" else "Pass"
+    lines=[f"{name} | Roll {roll}"]
+    for subject,mark in zip(subjects,marks):
+        lines.append(f"{subject}: {mark}/100")
+    lines+=[f"Total: {total}/500 | {percent:.1f}%",
+            f"Grade: {grade} | Result: {status}"]
+    result.set("\n".join(lines))
+
+def clear():
+    for entry in entries.values():
+        entry.delete(0,tk.END)
+    result.set("")
+
+for col,(label,action) in enumerate([("Calculate",calculate),("Clear",clear),("Exit",root.destroy)]):
+    tk.Button(root,text=label,command=action).grid(row=7,column=col)
+tk.Label(root,textvariable=result,justify="left").grid(row=8,columnspan=3)
+root.mainloop()
+
+
+
+
+
+
+
+
+24. Singly Linked List
+Dependencies: None
+
+class Node:
+    def __init__(self,value,next_node=None):
+        self.value=value
+        self.next=next_node
+
+def insert(head,value):
+    return Node(value,head)
+
+def delete(head,value):
+    previous=None
+    current=head
+    while current:
+        if current.value==value:
+            if previous is None:
+                return current.next
+            previous.next=current.next
+            return head
+        previous,current=current,current.next
+    print("Value not found")
+    return head
+
+def display(head):
+    values=[]
+    while head:
+        values.append(head.value)
+        head=head.next
+    print(values)
+
+head=None
+for value in [10,20,30]:
+    head=insert(head,value)
+display(head)
+head=delete(head,20)
+display(head)
+
+
+
+
+
+
+
+
+25. Stack Operations
+Dependencies: None
+
+stack=[]
+stack.append(10)
+stack.append(20)
+print("Stack:",stack)
+if stack:
+    print("Top:",stack[-1])
+    print("Popped:",stack.pop())
+else:
+    print("Stack is empty")
+print("Remaining:",stack)
+
+
+
+
+
+
+
+
+26. Queue Operations
+Dependencies: None (uses the built-in collections module)
+
+from collections import deque
+
+queue=deque()
+queue.append(10)
+queue.append(20)
+if queue:
+    print("Front:",queue[0])
+    print("Removed:",queue.popleft())
+else:
+    print("Queue is empty")
+print("Remaining:",list(queue))
+
+
+
+
+
+
+
+
+27. Deque Operations
+Dependencies: None (uses the built-in collections module)
+
+from collections import deque
+
+items=deque([20])
+items.appendleft(10)
+items.append(30)
+print("Deque:",list(items))
+print("From front:",items.popleft())
+print("From rear:",items.pop())
+print("Remaining:",list(items))
+
+
+
+
+
+
+
+
+28. Tkinter Club Feedback Form
+Dependencies: None (uses the built-in tkinter module)
+
+import tkinter as tk
+from tkinter import messagebox
+
+root=tk.Tk()
+root.title("Club feedback")
+tk.Label(root,text="Student name").pack()
+name=tk.Entry(root)
+name.pack()
+
+tk.Label(root,text="Academic year").pack()
+year=tk.StringVar(value="First")
+for option in ["First","Second","Third","Fourth"]:
+    tk.Radiobutton(root,text=option,variable=year,value=option).pack(anchor="w")
+
+receipt=tk.BooleanVar()
+tk.Checkbutton(root,text="Request email receipt",variable=receipt).pack()
+
+def submit():
+    student=name.get().strip()
+    if not student:
+        messagebox.showerror("Missing name","Enter your name.")
+        return
+    choice="Yes" if receipt.get() else "No"
+    summary=f"Name: {student}\nYear: {year.get()}\nEmail receipt: {choice}"
+    messagebox.showinfo("Feedback submitted",summary)
+
+tk.Button(root,text="Submit",command=submit).pack()
+root.mainloop()
